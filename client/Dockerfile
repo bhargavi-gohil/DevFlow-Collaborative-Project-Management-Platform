@@ -2,11 +2,11 @@ FROM node:22-bookworm-slim AS builder
 WORKDIR /app
 
 COPY package.json ./
+COPY package-lock.json ./
 COPY client/package.json ./client/package.json
 COPY server/package.json ./server/package.json
 
-# This repository intentionally does not commit a root lockfile yet.
-RUN npm install --workspace=client --include-workspace-root=false --no-audit --no-fund
+RUN npm ci --workspace=client --include-workspace-root=false --no-audit --no-fund
 
 COPY client ./client
 RUN npm run build --workspace=client

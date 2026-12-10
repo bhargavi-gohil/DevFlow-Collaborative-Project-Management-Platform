@@ -1,8 +1,35 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import AuthPage from './features/auth/AuthPage.jsx';
+import { useAuth } from './features/auth/auth-context.js';
+import OrganizationSwitcher from './features/organizations/OrganizationSwitcher.jsx';
 
 function Home() {
+  const { user, signOut, initializing, authError, signingOut } = useAuth();
+
   return <main className="shell">
-    <nav className="nav"><Link className="brand" to="/">◈ DevFlow</Link><span className="nav-note">Team workspace</span></nav>
+    <nav className="nav">
+      <Link className="brand" to="/">◈ DevFlow</Link>
+      <div className="nav-actions">
+        {initializing ? (
+          <span className="nav-note" role="status">Restoring session…</span>
+        ) : user ? (
+          <>
+            <OrganizationSwitcher />
+            <span className="account-name">{user.name}</span>
+            <button className="text-button sign-out" disabled={signingOut} onClick={signOut} type="button">
+              {signingOut ? 'Signing out…' : 'Sign out'}
+            </button>
+          </>
+        ) : (
+          <>
+            <span className="nav-note">Team workspace</span>
+            <Link className="nav-link" to="/login">Sign in</Link>
+            <Link className="nav-cta" to="/register">Get started</Link>
+          </>
+        )}
+      </div>
+    </nav>
+    {authError && <p className="auth-error-banner" role="alert">{authError}</p>}
     <section className="hero">
       <p className="eyebrow">COLLABORATE · PLAN · DELIVER</p>
       <h1>Make teamwork<br /><span>flow naturally.</span></h1>
@@ -15,5 +42,12 @@ function Home() {
 }
 
 export default function App() {
-  return <Routes><Route path="/" element={<Home />} /><Route path="*" element={<Home />} /></Routes>;
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<AuthPage mode="login" />} />
+      <Route path="/register" element={<AuthPage mode="register" />} />
+      <Route path="*" element={<Home />} />
+    </Routes>
+  );
 }

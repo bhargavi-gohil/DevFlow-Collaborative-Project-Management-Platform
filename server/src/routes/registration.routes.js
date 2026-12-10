@@ -3,8 +3,10 @@ import { validateRequest } from '../middleware/validate-request.js';
 import { registerController } from '../controllers/registration.controller.js';
 import { registerSchema } from '../schemas/registration.schema.js';
 
-const router = Router();
+export function createRegistrationRouter(controller = registerController) {
+  const registrationRouter = Router();
+  registrationRouter.post('/register', validateRequest({ body: registerSchema }), controller);
+  return registrationRouter;
+}
 
-router.post('/register', validateRequest({ body: registerSchema }), registerController);
-
-export default router;
+export default createRegistrationRouter();

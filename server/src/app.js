@@ -10,6 +10,8 @@ import registrationRoutes from './routes/registration.routes.js';
 import mentionRoutes from './routes/mention.routes.js';
 import organizationSettingsRoutes from './routes/organization-settings.routes.js';
 import taskRoutes from './routes/task.routes.js';
+import authRoutes from './routes/auth.routes.js';
+import organizationRoutes from './routes/organizations.routes.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
 import { sendSuccess } from './utils/api-response.js';
@@ -52,6 +54,8 @@ app.get('/', (_req, res) => sendSuccess(res, {
   data: { service: 'DevFlow API' },
 }));
 // Version new API routes under /api/v1 while preserving the legacy health URL.
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/organizations', organizationRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/auth', passwordResetRoutes);
 app.use('/api/v1/auth', registrationRoutes);
