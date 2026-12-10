@@ -47,12 +47,13 @@ resource-specific tenant membership and role checks in their services.
 
 ## DevFlow authentication and organization routes
 
-- `POST /api/v1/auth/register` creates an account and returns `{ user }`.
-  New passwords must be at least 12 characters and are stored as bcrypt hashes
-  using the same cost as password reset. Registration does not create an
-  organization or membership.
-- `POST /api/v1/auth/login` verifies credentials and returns the same response
-  shape. Login and registration share a per-IP rate limit.
+- `POST /api/v1/auth/register` creates an account and returns the standard API
+  envelope with `data.user`. Passwords must be at least 12 characters and
+  include lowercase, uppercase, numeric, and symbol characters, within the
+  bcrypt 72-byte limit. They are stored as bcrypt hashes using the same cost as
+  password reset. Registration does not create an organization or membership.
+- `POST /api/v1/auth/login` verifies credentials and returns the standard API
+  envelope with `data.user`. Login and registration share a per-IP rate limit.
 - Successful registration and login also set an `HttpOnly`, `SameSite=Strict`
   session cookie (with `Secure` enabled in production). `GET
   /api/v1/auth/session` restores the authenticated user after a page reload,
